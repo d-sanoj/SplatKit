@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SplatKit Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>
+  :root{--bg:#0d0c12;--panel:rgba(16,15,22,.82);--ink:#f3eee6;--mute:#a59e95;--accent:#f5b84a;--line:rgba(255,255,255,.1)}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.4 Inter,system-ui,sans-serif;overflow:hidden}
+  #out{position:fixed;inset:0;margin:auto;max-width:100%;max-height:100%;aspect-ratio:16/9;display:block;background:#000}
+  #gl{position:fixed;left:-99999px;top:0}
+  #bar{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:8px 12px;border-radius:10px;backdrop-filter:blur(8px)}
+  #bar button{background:#2a2733;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+  #bar button:hover{border-color:var(--accent)}
+  #scrub{flex:1;accent-color:var(--accent)}
+  #shots{display:flex;gap:4px}
+  #shots button{padding:3px 8px;font-size:12px}
+  #tl{font-variant-numeric:tabular-nums;min-width:70px;color:var(--accent)}
+  #st{color:var(--mute);white-space:nowrap}
+  #load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+  #help{position:fixed;left:12px;top:12px;display:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--mute)}
+  @media (max-width:700px){#shots{display:none}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="out"></canvas>
+<div id="load">Loading…</div>
+<div id="help">WASD / arrows move · Shift run · Space jump · drag to look</div>
+<div id="bar"><button id="play" type="button">Pause</button><input id="scrub" type="range" min="0" step="0.001" value="0" aria-label="Timeline"><span id="tl">00:00:00</span><div id="shots"></div><span id="st"></span></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

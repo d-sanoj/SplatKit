@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SplatKit Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#f6f3ee;--panel:#fffdf9;--ink:#1d1a16;--mute:#6f675d;--line:#e6dfd4;--accent:#c8761a;--accent-ink:#fff;--ok:#2f8a4f;--ok-bg:#e3f3e8;--warn:#a86a00;--warn-bg:#fbefd6;--bad:#b4362b;--bad-bg:#f8e2df;--idle-bg:#eeeae3;--shadow:0 1px 2px rgba(40,30,20,.06),0 4px 16px rgba(40,30,20,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12110f;--panel:#1b1a17;--ink:#f1ece4;--mute:#a49b8f;--line:#2e2b26;--accent:#f0a448;--accent-ink:#1b1206;--ok:#6fd08f;--ok-bg:#16301f;--warn:#f2bb55;--warn-bg:#332709;--bad:#ff8a7c;--bad-bg:#3a1714;--idle-bg:#24221e;--shadow:none}}
+:root[data-theme="dark"]{--bg:#12110f;--panel:#1b1a17;--ink:#f1ece4;--mute:#a49b8f;--line:#2e2b26;--accent:#f0a448;--accent-ink:#1b1206;--ok:#6fd08f;--ok-bg:#16301f;--warn:#f2bb55;--warn-bg:#332709;--bad:#ff8a7c;--bad-bg:#3a1714;--idle-bg:#24221e;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:16px;padding:14px 0 10px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand span{color:var(--accent)}
+h1{font-size:18px;margin:0;font-weight:600}
+.sub{color:var(--mute);font-size:13px}
+.grow{flex:1}
+label.who{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}
+input,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px}
+.steps{display:flex;gap:8px;padding-bottom:12px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--ink);font:inherit}
+.step[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.step .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--idle-bg);color:var(--mute)}
+.step.done .n{background:var(--ok);color:#fff}
+.step .meta{font-size:12px;color:var(--mute)}
+main{padding:20px 0 60px}
+.banner{display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);margin-bottom:18px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.banner.ok{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.banner.wait{border-color:color-mix(in srgb,var(--warn) 40%,var(--line))}
+code.cmd{font:500 12.5px "JetBrains Mono",ui-monospace,monospace;background:var(--idle-bg);padding:5px 9px;border-radius:6px;white-space:nowrap}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 12px}
+button:hover{border-color:var(--mute)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button.primary:hover{filter:brightness(1.05)}
+button.danger{color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card.changes{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.card.approved{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.card-h{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.card-h b{font-weight:600}
+.time{color:var(--mute);font:500 12px "JetBrains Mono",ui-monospace,monospace}
+.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--idle-bg);color:var(--mute);white-space:nowrap}
+.pill.approved{background:var(--ok-bg);color:var(--ok)}
+.pill.changes{background:var(--bad-bg);color:var(--bad)}
+.pill.stale{background:var(--warn-bg);color:var(--warn)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#000}
+.thumbs.one{grid-template-columns:1fr}
+.thumbs button{padding:0;border:0;border-radius:0;background:#000;position:relative;aspect-ratio:16/9;overflow:hidden}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.thumbs button:hover img{transform:scale(1.04)}
+.thumbs .ts{position:absolute;left:6px;bottom:5px;font:500 11px "JetBrains Mono",monospace;color:#fff;background:rgba(0,0,0,.55);padding:1px 5px;border-radius:4px}
+.empty{aspect-ratio:16/5;display:grid;place-items:center;color:var(--mute);background:var(--idle-bg);font-size:13px;padding:10px;text-align:center}
+.card-b{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.shotnote{color:var(--mute);font-size:13px}
+.prev-note{font-size:13px;border-left:3px solid var(--bad);padding:4px 10px;background:var(--bad-bg);border-radius:0 6px 6px 0}
+.prev-note.ok{border-color:var(--ok);background:var(--ok-bg)}
+.prev-note small{display:block;color:var(--mute)}
+textarea{width:100%;min-height:58px;resize:vertical}
+.actions{display:flex;gap:8px;justify-content:flex-end}
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.toolbar h2{margin:0;font-size:16px}
+.player{background:#000;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+.lane{display:flex;height:34px;gap:2px;margin-top:10px}
+.lane button{flex:1;border-radius:6px;padding:0 8px;font-size:12px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:var(--idle-bg);border-color:transparent}
+.lane button.approved{background:var(--ok-bg);color:var(--ok)}
+.lane button.changes{background:var(--bad-bg);color:var(--bad)}
+.lane button.stale{background:var(--warn-bg);color:var(--warn)}
+.lane button.now{outline:2px solid var(--accent)}
+.rows{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:grid;grid-template-columns:200px 1fr auto;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.row.now{border-color:var(--accent)}
+.row .who{display:flex;flex-direction:column;gap:4px}
+.lock{padding:40px;text-align:center;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:14px}
+.lock b{color:var(--ink)}
+.log{display:flex;flex-direction:column;gap:6px}
+.log div{display:grid;grid-template-columns:170px 120px 1fr;gap:12px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:13px}
+.log time{color:var(--mute);font:500 12px "JetBrains Mono",monospace}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:20;flex-direction:column;gap:10px}
+#lb.open{display:flex}
+#lb img{max-width:94vw;max-height:84vh;border-radius:6px}
+#lb .cap{color:#ddd;font:500 13px "JetBrains Mono",monospace}
+#lb button{position:absolute;top:16px;right:16px;background:#222;color:#fff;border-color:#444}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.log div{grid-template-columns:1fr}.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div class="brand">Splat<span>Kit</span></div>
+    <div><h1 id="title">Loading…</h1><div class="sub" id="sub"></div></div>
+    <div class="grow"></div>
+    <label class="who">Reviewer <input id="who" size="16" autocomplete="name"></label>
+  </div>
+  <nav class="steps" role="tablist" id="steps"></nav>
+</div></header>
+<main class="wrap" id="main"></main>
+<div id="lb" role="dialog" aria-modal="true"><button type="button" id="lbx">Close (Esc)</button><img alt=""><div class="cap"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=null,tab=localStorage.getItem('sk-tab')||'stills',drafts={},lastJSON='',lb=[],lbi=0;
+const who=$('#who');
+const fmt=s=>s.toFixed(2)+'s';
+const label={approved:'Approved',changes:'Changes requested',stale:'Edited since review',pending:'Waiting for review'};
+
+async function load(force){
+  const r=await fetch('/api/state');if(!r.ok){$('#title').textContent='Could not load the project';return;}
+  const txt=await r.text();if(!force&&txt===lastJSON)return;lastJSON=txt;S=JSON.parse(txt);
+  if(!who.value)who.value=localStorage.getItem('sk-who')||S.reviewer||'';
+  render();
+}
+who.onchange=()=>localStorage.setItem('sk-who',who.value.trim());
+
+function render(){
+  $('#title').textContent=S.title;
+  $('#sub').textContent=`${S.project} · ${S.shots.length} shots · ${S.meta.duration}s at ${S.meta.fps} fps`;
+  const nS=S.shots.filter(s=>s.stills.status==='approved').length,nP=S.shots.filter(s=>s.preview.status==='approved').length;
+  const steps=[['stills','1','Stills',`${nS}/${S.shots.length} approved`,nS===S.shots.length],['preview','2','Preview',S.preview.file?`${nP}/${S.shots.length} approved`:'not rendered',nP===S.shots.length&&S.preview.current],['final','3','Final film',S.final.file?(S.final.current?'ready':'out of date'):'locked',S.final.file&&S.final.current],['activity','·','Activity',`${S.audit.length} events`,false]];
+  $('#steps').innerHTML=steps.map(([id,n,t,m,done])=>`<button class="step ${done?'done':''}" role="tab" aria-selected="${tab===id}" data-tab="${id}"><span class="n">${done?'✓':n}</span><span><b>${t}</b><br><span class="meta">${m}</span></span></button>`).join('');
+  document.querySelectorAll('.step').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;localStorage.setItem('sk-tab',tab);render();});
+  saveDrafts();
+  $('#main').innerHTML={stills:stillsView,preview:previewView,final:finalView,activity:activityView}[tab]();
+  wire();
+}
+function saveDrafts(){document.querySelectorAll('textarea[data-k]').forEach(t=>drafts[t.dataset.k]=t.value);}
+function cmd(c){return `<code class="cmd">${esc(c)}</code> <button type="button" data-copy="${esc(c)}">Copy</button>`;}
+const proj=()=>S.project;
+
+function noteBlock(r){if(!r.notes&&r.status!=='approved')return '';if(r.status==='pending')return '';
+  const ok=r.status==='approved'||r.was==='approved';
+  return `<div class="prev-note ${ok?'ok':''}">${r.notes?esc(r.notes):'<i>No notes</i>'}<small>${label[r.was||r.status]} by ${esc(r.by)} · ${new Date(r.at).toLocaleString()}${r.status==='stale'?' · the shot changed after this':''}</small></div>`;}
+function decisionUI(shot,stage,r,enabled){
+  const k=stage+':'+shot.id;
+  return `<textarea data-k="${k}" placeholder="Notes: what should change? (required to request changes)">${esc(drafts[k]??'')}</textarea>
+  <div class="actions"><button type="button" class="danger" data-act="changes" data-stage="${stage}" data-shot="${shot.id}" ${enabled?'':'disabled'}>Request changes</button><button type="button" class="primary" data-act="approved" data-stage="${stage}" data-shot="${shot.id}" ${enabled?'':'disabled'}>${r.status==='approved'?'Approved ✓':'Approve'}</button></div>`;}
+
+function stillsView(){
+  const pend=S.shots.filter(s=>s.stills.rendered&&s.stills.status!=='approved').length;
+  const all=S.shots.every(s=>s.stills.status==='approved');
+  let h=`<div class="banner ${all?'ok':'wait'}">${all?`<b>All stills approved.</b> Render the preview clip: ${cmd('splatkit preview '+proj())}`:`<b>Look at each shot's key frames.</b> Approve it, or describe what should change. Requested changes are saved to <code class="cmd">review/notes.md</code>.`}</div>`;
+  h+=`<div class="toolbar"><h2>Shots</h2><div class="grow"></div><button type="button" data-all="stills" ${pend?'':'disabled'}>Approve all rendered (${pend})</button></div><div class="grid">`;
+  for(const s of S.shots){const r=s.stills;const n=r.files.length;
+    lbShots(s);
+    h+=`<article class="card ${r.status}"><div class="card-h"><b>${esc(s.id)}</b><span class="time">${fmt(s.from)} – ${fmt(s.to)}</span><span class="grow"></span><span class="pill ${r.status}">${label[r.status]}</span></div>`;
+    h+=n?`<div class="thumbs ${n===1?'one':''}">${r.files.map((f,i)=>`<button type="button" data-lb="${esc(s.id)}:${i}" aria-label="Open still ${i+1} of ${esc(s.id)}"><img loading="lazy" src="/project/${encodeURI(f)}?h=${s.hash}" alt="${esc(s.id)} at ${fmt(r.times[i])}"><span class="ts">${fmt(r.times[i])}</span></button>`).join('')}</div>`
+      :`<div class="empty">${r.status==='stale'||S.shots.some(x=>x.stills.rendered)?'This shot changed. Render it again:':'Not rendered yet:'}&nbsp;<code class="cmd">splatkit stills ${esc(proj())}</code></div>`;
+    h+=`<div class="card-b">${s.note?`<div class="shotnote">${esc(s.note)}</div>`:''}${noteBlock(r)}${decisionUI(s,'stills',r,n>0)}</div></article>`;}
+  return h+'</div>';
+}
+const lbMap={};function lbShots(s){lbMap[s.id]=s.stills.files.map((f,i)=>({src:`/project/${encodeURI(f)}?h=${s.hash}`,cap:`${s.id} · ${fmt(s.stills.times[i])}`}));}
+
+function previewView(){
+  if(!S.gates.preview.ok&&!S.preview.file)return `<div class="lock"><b>The preview is locked</b><br>Approve the stills for: ${S.gates.preview.blocking.map(b=>esc(b.id)).join(', ')}</div>`;
+  if(!S.preview.file)return `<div class="lock"><b>Stills approved. Ready for the preview clip.</b><br><br>${cmd('splatkit preview '+proj())}</div>`;
+  const all=S.shots.every(s=>s.preview.status==='approved');
+  let h=`<div class="banner ${all&&S.preview.current?'ok':'wait'}">${!S.preview.current?`<b>The scene changed after this preview was rendered.</b> Render it again: ${cmd('splatkit preview '+proj())}`:all?`<b>Preview approved.</b> Render the final film: ${cmd('splatkit final '+proj())}`:'<b>Watch the clip for timing and motion.</b> Click a shot below the player to jump to it, then approve it or request changes.'}</div>`;
+  h+=`<div class="player"><video id="vid" controls preload="metadata" src="/project/${encodeURI(S.preview.file)}?t=${encodeURIComponent(S.preview.at||'')}"></video></div>`;
+  h+=`<div class="lane">${S.shots.map(s=>`<button type="button" class="${s.preview.status}" data-seek="${s.from}" style="flex:${s.to-s.from}" title="${esc(s.id)}">${esc(s.id)}</button>`).join('')}</div>`;
+  const pend=S.shots.filter(s=>s.preview.status!=='approved').length;
+  h+=`<div class="toolbar" style="margin-top:20px"><h2>Shots</h2><div class="grow"></div><button type="button" data-all="preview" ${pend&&S.preview.current?'':'disabled'}>Approve all (${pend})</button></div><div class="rows">`;
+  for(const s of S.shots){const r=s.preview;h+=`<div class="row" data-row="${esc(s.id)}"><div class="who"><b>${esc(s.id)}</b><span class="time">${fmt(s.from)} – ${fmt(s.to)}</span><span class="pill ${r.status}" style="align-self:start">${label[r.status]}</span><button type="button" data-seek="${s.from}">Play from here</button></div><div>${noteBlock(r)}${decisionUI(s,'preview',r,S.preview.current&&r.rendered)}</div><div></div></div>`;}
+  return h+'</div>';
+}
+function finalView(){
+  if(S.final.file)return `<div class="banner ${S.final.current?'ok':'wait'}">${S.final.current?'<b>Final film rendered from the approved preview.</b>':'<b>The scene changed after this film was rendered.</b>'} <a href="/project/${encodeURI(S.final.file)}" download>Download MP4</a></div><div class="player"><video controls preload="metadata" src="/project/${encodeURI(S.final.file)}?t=${encodeURIComponent(S.final.at||'')}"></video></div>`;
+  if(!S.gates.final.ok)return `<div class="lock"><b>The final render is locked</b><br>Approve the preview for: ${S.gates.final.blocking.map(b=>esc(b.id)).join(', ')}</div>`;
+  return `<div class="lock"><b>Everything is approved.</b><br><br>${cmd('splatkit final '+proj())}<br><br><span class="sub">Add <code class="cmd">--res 2160</code> for 4K.</span></div>`;
+}
+function activityView(){
+  if(!S.audit.length)return '<div class="lock">No activity yet.</div>';
+  const d=e=>e.type==='review'?`${e.decision==='approved'?'Approved':'Requested changes on'} <b>${esc(e.shot)}</b> ${esc(e.stage)}${e.notes?`: “${esc(e.notes)}”`:''}`:e.type==='render'?`Rendered <b>${esc(e.stage)}</b> in ${e.seconds}s`:e.type==='gate-override'?`<b>Gate overridden</b> for ${esc(e.stage)} (${e.blocking.map(b=>esc(b.id)).join(', ')})`:esc(e.type);
+  return `<div class="log">${S.audit.map(e=>`<div><time>${new Date(e.at).toLocaleString()}</time><span>${esc(e.by||'')}</span><span>${d(e)}</span></div>`).join('')}</div>`;
+}
+function wire(){
+  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>review(b.dataset.stage,b.dataset.shot,b.dataset.act));
+  document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{if(confirm(`Approve every remaining shot's ${b.dataset.all}?`))review(b.dataset.all,'*','approved');});
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.copy);toast('Copied');});
+  document.querySelectorAll('[data-lb]').forEach(b=>b.onclick=()=>{const [id,i]=b.dataset.lb.split(':');lb=lbMap[id];lbi=+i;openLb();});
+  const v=$('#vid');
+  document.querySelectorAll('[data-seek]').forEach(b=>b.onclick=()=>{if(v){v.currentTime=+b.dataset.seek+0.01;v.play();}});
+  if(v)v.ontimeupdate=()=>{const s=S.shots.find(x=>v.currentTime>=x.from&&v.currentTime<x.to);document.querySelectorAll('.lane button,.row').forEach(e=>e.classList.toggle('now',!!s&&(e.dataset.row===s.id||e.title===s.id)));};
+  document.querySelectorAll('textarea[data-k]').forEach(t=>t.oninput=()=>drafts[t.dataset.k]=t.value);
+}
+async function review(stage,shot,decision){
+  const by=who.value.trim();if(!by){who.focus();toast('Enter your name first');return;}
+  localStorage.setItem('sk-who',by);const k=stage+':'+shot;const notes=(drafts[k]||'').trim();
+  if(decision==='changes'&&!notes){toast('Describe what should change');document.querySelector(`textarea[data-k="${CSS.escape(k)}"]`)?.focus();return;}
+  const r=await fetch('/api/review',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({stage,shot,decision,notes,by})});
+  if(!r.ok){toast('Could not save: '+await r.text());return;}
+  if(shot!=='*'){delete drafts[k];const ta=document.querySelector(`textarea[data-k="${CSS.escape(k)}"]`);if(ta)ta.value='';}toast(decision==='approved'?'Approved':'Change request saved');lastJSON='';await load(true);
+}
+function openLb(){const x=lb[lbi];$('#lb img').src=x.src;$('#lb .cap').textContent=`${x.cap}   (${lbi+1}/${lb.length})`;$('#lb').classList.add('open');}
+$('#lbx').onclick=()=>$('#lb').classList.remove('open');
+$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').classList.remove('open');};
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;if(e.key==='Escape')$('#lb').classList.remove('open');if(e.key==='ArrowRight'){lbi=(lbi+1)%lb.length;openLb();}if(e.key==='ArrowLeft'){lbi=(lbi-1+lb.length)%lb.length;openLb();}});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800);}
+load(true);
+// pick up new renders and decisions made elsewhere, without disturbing what you are typing
+setInterval(()=>{if(document.activeElement?.tagName==='TEXTAREA'||$('#vid')&&!$('#vid').paused)return;load();},3000);
+</script>
+</body>
+</html>

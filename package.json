@@ -1,0 +1,24 @@
+{
+  "name": "splatkit",
+  "version": "0.1.0",
+  "description": "Make films and games in a Gaussian-splat style, with a review step at every stage: approve stills, then a preview clip, then render the final film.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "splatkit": "cli/splatkit.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "doctor": "node cli/splatkit.mjs doctor",
+    "dev": "node cli/splatkit.mjs dev",
+    "test": "node --test tests/",
+    "test:e2e": "SPLATKIT_E2E=1 node --test tests/pipeline.e2e.test.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "^23.11.1",
+    "three": "0.160.0",
+    "@puppeteer/browsers": "^2.6.1"
+  }
+}
